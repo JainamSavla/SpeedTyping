@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Space Typing Defense</title>
+    <style>
+     body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(120deg, #232526 0%, #414345 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Styles */
+.main-header {
+  margin-bottom: 40px;
+  color: white;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 10px 0;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 10px;
+}
+
+.site-title {
+  font-size: 2.7rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #ff6b6b 0%, #ffd700 50%, #4ecdc4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  text-transform: lowercase;
+  user-select: none;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 18px;
+}
+
+.header-btn {
+  padding: 10px 28px;
+  border-radius: 20px;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-transform: capitalize;
+}
+.header-btn.active,
+.header-btn:hover {
+  background: #764ba2;
+  color: #ffd700;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.15);
+}
+
+
+      /* Game container - tablet width */
+      #gameContainer {
+        position: relative;
+        width: 900px; /* Tablet width */
+        height: 700px; /* Adjusted height */
+        aspect-ratio: 9 / 7; /* Updated aspect ratio */
+        max-width: 900px; /* Match the width exactly */
+        max-height: 700px; /* Match the height exactly */
+        border: 3px solid #00ff00;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        margin: 0 auto;
+      }
+
+      /* Canvas scales inside */
+      #gameCanvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+      }
+
+      #gameUI {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      #stats {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        color: #00ff00;
+        font-size: 18px;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+      }
+
+      #currentWord {
+        position: absolute;
+        bottom: 0px;
+        left: 50%;
+
+        transform: translateX(-50%);
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        background: rgba(0, 0, 0, 0.5);
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: 2px solid #00ff00;
+      }
+
+      #gameOver {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.9);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        border: 3px solid #ff0000;
+        display: none;
+      }
+
+      #gameOver h2 {
+        color: #ff0000;
+        margin-bottom: 20px;
+        font-size: 32px;
+      }
+
+      #gameOver .stat {
+        margin: 10px 0;
+        font-size: 18px;
+      }
+
+      #gameOver button {
+        background: #00ff00;
+        color: black;
+        border: none;
+        padding: 15px 30px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 10px;
+        transition: background 0.3s;
+      }
+
+      #gameOver button:hover {
+        background: #00cc00;
+      }
+
+      #instructions {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.9);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        border: 3px solid #00ff00;
+        max-width: 600px;
+        display: none; /* Hide instructions by default */
+      }
+
+      #instructions h2 {
+        color: #00ff00;
+        margin-bottom: 20px;
+      }
+
+      #instructions ul {
+        text-align: left;
+        margin: 20px 0;
+      }
+
+      #instructions button {
+        background: #00ff00;
+        color: black;
+        border: none;
+        padding: 15px 30px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background 0.3s;
+      }
+
+      #instructions button:hover {
+        background: #00cc00;
+      }
+
+      .lifeline {
+        color: #ff0000;
+        font-size: 20px;
+        margin-right: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="main-header">
+        <div class="header-bar">
+          <span class="site-title">typewrite</span>
+          <div class="header-buttons">
+            <button
+              class="header-btn active"
+              onclick="window.location.href='index.html'"
+            >
+              Type
+            </button>
+            <button
+              class="header-btn"
+              onclick="window.location.href='lessons.html'"
+            >
+              Lessons
+            </button>
+            <button
+              class="header-btn"
+              onclick="window.location.href='typing-game.html'"
+            >
+              TypeGame
+            </button>
+          </div>
+        </div>
+      </header>
+
+
+    <div id="gameContainer">
+      <canvas id="gameCanvas"></canvas>
+
+      <div id="gameUI">
+        <div id="stats">
+          <div>Wave: <span id="waveCount">1</span></div>
+          <div>Score: <span id="score">0</span></div>
+          <div>Enemies Destroyed: <span id="killCount">0</span></div>
+          <div>Lifelines: <span id="lifelines">❤️❤️❤️</span></div>
+        </div>
+
+        <div id="currentWord">Type: <span id="typedText"></span></div>
+      </div>
+
+      <div id="instructions">
+        <h2>🚀 Space Typing Defense 🚀</h2>
+        <p>
+          <strong>Mission:</strong> Defend Earth by typing words to destroy
+          enemy spaceships!
+        </p>
+        <ul>
+          <li>Type the words above enemy ships to destroy them</li>
+          <li>Wrong words or enemies reaching you cost lifelines</li>
+          <li>Survive waves of increasingly difficult enemies</li>
+          <li>Start with 3 lifelines - don't let them reach zero!</li>
+        </ul>
+        <button onclick="startGame()">START MISSION</button>
+      </div>
+
+      <div id="gameOver">
+        <h2>MISSION FAILED</h2>
+        <div class="stat">Waves Survived: <span id="finalWave">0</span></div>
+        <div class="stat">
+          Enemies Destroyed: <span id="finalKills">0</span>
+        </div>
+        <div class="stat">Accuracy: <span id="finalAccuracy">0</span>%</div>
+        <div class="stat">Final Score: <span id="finalScore">0</span></div>
+        <button onclick="restartGame()">RETRY MISSION</button>
+        <button onclick="backToMenu()">BACK TO LESSONS</button>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="typing-game.js"></script>
+  </body>
+</html>
