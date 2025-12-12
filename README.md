@@ -1,4 +1,4 @@
-# SpeedTyping
+# SpeedTyping :-https://jainamsavla.github.io/SpeedTyping/
 
 A modern web-based typing speed and accuracy trainer featuring a classic typing test, interactive lessons, and a 3D space-themed typing defense game.
 
@@ -52,3 +52,4 @@ Pull requests are welcome! For major changes, please open an issue first to disc
 
 ## License
 [MIT](LICENSE)
+
